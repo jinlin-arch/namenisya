@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1a1a40, #3b0066, #ff00cc);
+        background-size: 300% 300%;
+        animation: gradientMove 10s ease infinite;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    p {
+        font-size: 1.1rem;
+        margin: 8px 0;
+        line-height: 1.5;
+    }
+
+    strong {
+        color: #ffb3ff;
+    }
+
+    .info-box {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px 50px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        max-width: 500px;
+    }
+
+    .role-admin {
+        color: #ff85d8;
+        font-weight: bold;
+    }
+
+    .role-user {
+        color: #89c9ff;
+        font-weight: bold;
+    }
+
+    .role-none {
+        color: #ff7575;
+        font-weight: bold;
+    }
+</style>
+
+<div class="info-box">
+    <h1>Dashboard</h1>
+
+    {% if app.user %}
+        <p>Logged in as: <strong>{{ app.user.userIdentifier }}</strong></p>
+        <p>Your roles: {{ app.user.roles|join(', ') }}</p>
+
+        {% if is_granted('ROLE_ADMIN') %}
+            <p class="role-admin">You are logged in as <strong>Admin</strong>. You have full access.</p>
+        {% elseif is_granted('ROLE_USER') %}
+            <p class="role-user">You are logged in as <strong>Regular User</strong>. Limited access granted.</p>
+        {% else %}
+            <p class="role-none">No recognized role assigned.</p>
+        {% endif %}
+    {% else %}
+        <p>You are not logged in.</p>
+    {% endif %}
+</div>
+{% endblock %}
